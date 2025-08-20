@@ -1,0 +1,24 @@
+@startuml DFD_Process2
+title Процесс 2: Прием платежей (As-Is)
+
+entity "Кассир" as Cashier
+entity "Пациент" as Patient
+database "KKM Журнал" as KKM
+database "1С:Бухгалтерия" as Accounting
+database "Excel: Учет платежей" as ExcelPay
+
+rectangle {
+    (2.1 Регистрация платежа) as P2_1
+    (2.2 Фиксация в KKM) as P2_2
+    (2.3 Фиксация в 1С) as P2_3
+}
+
+Patient --> P2_1 : Оплата наличными/картой
+Cashier --> P2_1 : Данные платежа
+P2_1 --> P2_2 : Информация о платеже
+P2_2 --> KKM : Фискальный чек
+KKM --> P2_3 : Данные чека через OLE
+P2_3 --> Accounting : Запись платежа
+P2_3 --> ExcelPay : Дублирующая запись
+
+@enduml
