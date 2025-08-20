@@ -1,0 +1,24 @@
+@startuml DFD_Process5
+title Процесс 5: Учет ТМЦ и закупок (As-Is)
+
+entity "Складской работник" as Warehouse
+entity "Поставщик" as Supplier
+database "1С:Торговля и склад" as TradeDB
+database "Общий диск: Отчеты" as Reports
+database "1С:Бухгалтерия" as Accounting
+
+rectangle {
+    (5.1 Прием товара) as P5_1
+    (5.2 Учет запасов) as P5_2
+    (5.3 Интеграция с бухгалтерией) as P5_3
+}
+
+Supplier --> P5_1 : Товарные накладные
+Warehouse --> P5_1 : Данные прихода
+P5_1 --> P5_2 : Данные для учета
+P5_2 --> TradeDB : Обновление остатков
+P5_2 --> Reports : Excel-отчеты
+TradeDB --> P5_3 : Данные для бухучета
+P5_3 --> Accounting : Финансовые проводки
+
+@enduml

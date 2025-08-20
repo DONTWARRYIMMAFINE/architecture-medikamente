@@ -1,0 +1,22 @@
+@startuml DFD_Process2
+title Процесс 2: Прием платежей (To-Be)
+
+entity "Пациент" as Patient
+entity "Кассир" as Cashier
+database "Платежный шлюз" as PaymentGateway
+database "Бухгалтерская система" as Accounting
+database "CRM" as CRM
+
+rectangle {
+    (2.1 Интегрированная оплата) as P2_1
+    (2.2 Автофиксация) as P2_2
+}
+
+Patient --> P2_1 : Оплата онлайн/терминал
+Cashier --> P2_1 : Подтверждение операции
+P2_1 --> PaymentGateway : Токенизация данных\n(PCI DSS)
+PaymentGateway --> P2_2 : Фискальные данные
+P2_2 --> Accounting : Автоматическая проводка
+P2_2 --> CRM : Обновление статуса оплаты
+
+@enduml

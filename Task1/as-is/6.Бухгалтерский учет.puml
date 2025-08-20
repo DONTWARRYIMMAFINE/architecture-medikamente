@@ -1,0 +1,25 @@
+@startuml DFD_Process6
+title Процесс 6: Бухгалтерский учет (As-Is)
+
+entity "Бухгалтер" as Accountant
+entity "Налоговые органы" as Tax
+database "1С:Бухгалтерия" as Accounting
+database "Excel: Отчеты" as ExcelReports
+database "Почтовый сервер" as Mail
+
+rectangle {
+    (6.1 Консолидация данных) as P6_1
+    (6.2 Формирование отчетов) as P6_2
+    (6.3 Отправка отчетности) as P6_3
+}
+
+Accountant --> P6_1 : Ручные корректировки
+P6_1 --> Accounting : Проводки
+Accounting --> P6_2 : Финансовые данные
+P6_2 --> ExcelReports : Экспорт отчетов
+P6_2 --> Accountant : Отчеты для проверки
+Accountant --> P6_3 : Утвержденные отчеты
+P6_3 --> Mail : Отправка вложений
+Mail --> Tax : Налоговая отчетность
+
+@enduml

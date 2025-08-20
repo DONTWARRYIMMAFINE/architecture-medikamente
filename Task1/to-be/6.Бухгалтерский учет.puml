@@ -1,0 +1,33 @@
+@startuml DFD_Process6_TOBE_simple
+title Процесс 6: Бухгалтерский учет (To-Be упрощенный)
+
+entity "Бухгалтер" as Accountant
+entity "Налоговые органы" as Tax
+database "ERP система" as ERP
+database "Система отчетности" as Reports
+database "CRM" as CRM
+database "EMR" as EMR
+database "WMS" as WMS
+database "HR" as HR
+
+rectangle {
+    (6.1 Автоматическая консолидация) as P6_1
+    (6.2 Формирование отчетности) as P6_2
+}
+
+CRM --> P6_1 : Договоры
+EMR --> P6_1 : Услуги
+WMS --> P6_1 : ТМЦ
+HR --> P6_1 : Кадровые данные
+
+P6_1 --> ERP : Все операции
+ERP --> P6_2 : Финансовые данные
+P6_2 --> Reports : Автоформирование
+Reports --> Tax : Электронная отправка
+
+Accountant --> ERP : Контроль и корректировки
+ERP --> Accountant : Ведомости и балансы
+Accountant --> Reports : Утверждение отчетов
+Reports --> Accountant : Готовые отчеты
+
+@enduml
